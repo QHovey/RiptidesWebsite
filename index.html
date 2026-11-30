@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Riptides Supporters Group · Coming Soon</title>
+<meta name="description" content="Riptides Supporters Group, San Diego FC supporters. Our new website is coming soon.">
+<meta name="theme-color" content="#06111f">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.riptidesclub.org/">
+<meta property="og:title" content="Riptides Supporters Group · Coming Soon">
+<meta property="og:description" content="San Diego FC supporters. Our new website is coming soon.">
+<meta property="og:image" content="https://www.riptidesclub.org/assets/riptides-logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --horizon: 56vh;            /* where sea meets sky (kept in sync with the shader) */
+    --logo: min(44vh, 72vw, 460px);
+    --ink: #f6efe4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #06111f;
+    color: var(--ink);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    overflow: hidden;
+  }
+  /* Fallback if WebGL is unavailable: a painted dawn sea. */
+  .fallback {
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 30% 10% at 50% var(--horizon), rgba(255,170,80,.55), transparent 70%),
+      linear-gradient(to bottom, #0b1a36 0%, #3a3560 28%, #c4614a 48%, #f39a4b 56%, #2a4a66 56.2%, #0d2a44 70%, #051526 100%);
+  }
+  canvas#sea { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* The sun-logo lives in a box that ends exactly at the horizon,
+     so it is clipped by the sea while it rises. */
+  .sky {
+    position: fixed; left: 0; right: 0; top: 0;
+    height: var(--horizon);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .sun {
+    position: absolute; left: 50%; top: 100%;
+    width: var(--logo); height: var(--logo);
+    margin-left: calc(var(--logo) / -2);
+    will-change: transform;
+    filter: drop-shadow(0 0 28px rgba(255,170,70,.55)) drop-shadow(0 0 80px rgba(255,120,40,.35));
+  }
+  .sun img { width: 100%; height: 100%; display: block; }
+
+  .copy {
+    position: fixed; left: 0; right: 0;
+    top: calc(var(--horizon) + 4vh);
+    text-align: center;
+    padding: 0 16px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 1.8s ease, transform 1.8s ease;
+  }
+  .copy.show { opacity: 1; transform: none; }
+  .copy::before {
+    content: ""; position: absolute; z-index: -1;
+    left: 50%; top: -2rem; width: min(900px, 120vw); height: calc(100% + 4rem);
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(3,12,24,.45), transparent);
+    pointer-events: none;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 11vw, 7.5rem);
+    letter-spacing: .08em;
+    line-height: 1;
+    text-shadow: 0 2px 24px rgba(0,0,0,.45), 0 0 40px rgba(255,150,60,.25);
+  }
+  .tag {
+    margin: .9rem 0 0;
+    font-size: clamp(.85rem, 2.4vw, 1.05rem);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    opacity: .85;
+    text-shadow: 0 1px 10px rgba(0,0,0,.6);
+  }
+  .tag span { white-space: nowrap; }
+  @media (max-width: 560px) { .tag .dot { display: none; } .tag span { display: block; } .tag span + span { margin-top: .35rem; } }
+  .links {
+    margin-top: 1.4rem;
+    display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap;
+    font-size: .9rem;
+  }
+  .links a {
+    color: var(--ink); text-decoration: none; opacity: .8;
+    border-bottom: 1px solid rgba(246,239,228,.35);
+    padding-bottom: 2px;
+  }
+  .links a:hover, .links a:focus-visible { opacity: 1; border-color: var(--ink); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+  <div class="fallback" aria-hidden="true"></div>
+  <canvas id="sea" aria-hidden="true"></canvas>
+
+  <div class="sky" aria-hidden="true">
+    <div class="sun" id="sun">
+      <picture>
+        <source srcset="assets/riptides-logo.webp" type="image/webp">
+        <img src="assets/riptides-logo.png" alt="" width="900" height="900">
+      </picture>
+    </div>
+  </div>
+
+  <main class="copy" id="copy">
+    <span class="sr-only">Riptides Supporters Group logo rising like the sun over the ocean.</span>
+    <h1>Coming Soon</h1>
+    <p class="tag"><span>Riptides Supporters Group</span><span class="dot"> · </span><span>San Diego FC</span></p>
+    <nav class="links" aria-label="Social">
+      <a href="https://www.instagram.com/riptides.club/" rel="noopener">Instagram</a>
+      <a href="https://x.com/riptides_club" rel="noopener">X / Twitter</a>
+    </nav>
+  </main>
+
+<script>
+(() => {
+  const HORIZON = 0.56;      // fraction of viewport height from the top (matches --horizon)
+  const DELAY = 900;          // ms before the sun starts rising
+  const RISE = 6500;          // ms for the full rise
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const sun = document.getElementById('sun');
+  const copy = document.getElementById('copy');
+  const canvas = document.getElementById('sea');
+  const start = performance.now();
+  let progress = reduceMotion ? 1 : 0;
+  let shown = false;
+
+  const ease = t => 0.5 - 0.5 * Math.cos(Math.PI * t);   // slow start, slow finish, like a real sunrise
+
+  // Logo geometry in CSS pixels: returns the sun centre (for the shader) and the translate.
+  function sunGeometry(p) {
+    const vh = innerHeight, vw = innerWidth;
+    const size = Math.min(0.44 * vh, 0.72 * vw, 460);
+    const horizonY = HORIZON * vh;
+    // Start fully below the horizon; finish with the bottom edge well clear of it.
+    const finalCentre = horizonY - size * 0.5 - Math.min(0.06 * vh, 48);
+    const startCentre = horizonY + size * 0.5;
+    const cy = startCentre + (finalCentre - startCentre) * p;
+    return { size, cy, translate: cy - size * 0.5 - horizonY };
+  }
+
+  function updateSun(p) {
+    const g = sunGeometry(p);
+    sun.style.transform = `translateY(${g.translate}px)`;
+    // the sun warms and brightens as it clears the haze
+    sun.style.opacity = String(0.82 + 0.18 * p);
+    sun.firstElementChild.style.filter = `brightness(${0.72 + 0.28 * p}) saturate(${1.25 - 0.25 * p})`;
+    return g;
+  }
+
+  // ---------- WebGL ocean ----------
+  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+  let draw = null;
+
+  if (gl) {
+    const vs = `attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
+    const fs = `
+precision highp float;
+uniform vec2 uRes;
+uniform float uTime;
+uniform float uHorizon;   // horizon height from the bottom, as a fraction of height
+uniform vec2 uSun;        // sun centre in pixels (from bottom-left)
+uniform float uRise;      // 0..1
+
+const float FOV = 1.25;
+
+vec3 rayDir(vec2 frag){
+  vec2 p = (frag - 0.5*uRes) / uRes.y;
+  p.y -= (uHorizon - 0.5);
+  return normalize(vec3(p.x, p.y, -FOV));
+}
+
+vec3 sunDir(){ return rayDir(uSun); }
+
+// Sky: night-blue overhead, warming toward the horizon and around the sun as it rises.
+vec3 sky(vec3 d){
+  vec3 s = sunDir();
+  float y = max(d.y, 0.0);
+  float r = uRise;
+  vec3 zenith  = mix(vec3(0.01,0.03,0.09), vec3(0.04,0.13,0.32), r);
+  vec3 mid     = mix(vec3(0.08,0.07,0.18), vec3(0.22,0.25,0.44), r);
+  vec3 horizon = mix(vec3(0.50,0.18,0.12), vec3(1.00,0.52,0.24), r);
+  vec3 col = mix(horizon, mid, smoothstep(0.0, 0.12, y));
+  col = mix(col, zenith, smoothstep(0.08, 0.45, y));
+  float sd = max(dot(d, s), 0.0);
+  float glowAmt = 0.35 + 0.65*r;
+  col += vec3(1.0,0.55,0.20) * pow(sd, 6.0)  * 0.45 * glowAmt;
+  col += vec3(1.0,0.75,0.40) * pow(sd, 60.0) * 0.60 * glowAmt;
+  // horizon band brightest beneath the sun
+  col += vec3(1.0,0.45,0.18) * exp(-y*30.0) * pow(max(dot(normalize(vec3(d.x,0.0,d.z)), normalize(vec3(s.x,0.0,s.z))),0.0), 8.0) * 0.5 * glowAmt;
+  return col;
+}
+
+// Ocean height: a sum of travelling waves with sharpened crests.
+float waves(vec2 p, int oct){
+  float h = 0.0, amp = 0.55, freq = 0.16, speed = 1.1;
+  float ang = 0.35;
+  float t = uTime;
+  for (int i = 0; i < 11; i++){
+    if (i >= oct) break;
+    vec2 dir = vec2(cos(ang), sin(ang));
+    float x = dot(dir, p) * freq + t * speed;
+    float w = exp(sin(x) - 1.0);            // peaky crests, flat troughs
+    h += w * amp;
+    p += dir * w * amp * 0.35;               // nudge sample point: chops neighbouring waves
+    amp *= 0.72; freq *= 1.24; speed *= 1.09;
+    ang += 2.39996;                          // golden-angle spread of directions
+  }
+  return h;
+}
+
+vec3 normalAt(vec2 p, float dist){
+  int oct = dist < 30.0 ? 11 : (dist < 80.0 ? 8 : 5);
+  float e = 0.02 + dist * 0.0025;
+  float h  = waves(p, oct);
+  float hx = waves(p + vec2(e,0.0), oct);
+  float hz = waves(p + vec2(0.0,e), oct);
+  vec3 n = normalize(vec3((h - hx) * 1.7, e, (h - hz) * 1.7));
+  // flatten normals with distance to avoid shimmering aliasing near the horizon
+  return normalize(mix(n, vec3(0.0,1.0,0.0), smoothstep(40.0, 600.0, dist) * 0.85));
+}
+
+void main(){
+  vec2 frag = gl_FragCoord.xy;
+  vec3 d = rayDir(frag);
+  vec3 col;
+
+  if (d.y >= 0.0){
+    col = sky(d);
+  } else {
+    const float camH = 4.5;
+    float dist = camH / -d.y;
+    vec3 hit = vec3(0.0, camH, 0.0) + d * dist;
+    vec3 n = normalAt(hit.xz, dist);
+    vec3 r = reflect(d, n);
+    r.y = abs(r.y);
+    float fres = 0.04 + 0.96 * pow(1.0 - max(dot(-d, n), 0.0), 5.0);
+    vec3 refl = sky(r) * 0.85;
+    vec3 s = sunDir();
+    // glitter path under the sun
+    float spec = pow(max(dot(r, s), 0.0), 900.0) * 6.0 + pow(max(dot(r, s), 0.0), 120.0) * 0.6;
+    refl += vec3(1.0,0.78,0.50) * spec * (0.25 + 0.75*uRise);
+    vec3 deep = mix(vec3(0.004,0.02,0.05), vec3(0.01,0.09,0.17), uRise);
+    // a hint of light through wave crests
+    float sss = pow(max(dot(n, -normalize(vec3(s.x,0.0,s.z))), 0.0), 2.0) * (0.3 + 0.7*uRise);
+    col = mix(deep + vec3(0.0,0.10,0.12)*sss, refl, fres);
+    // haze toward the horizon
+    float fog = 1.0 - exp(-dist * 0.0018);
+    col = mix(col, sky(normalize(vec3(d.x, 0.0, d.z))), fog);
+  }
+
+  // gentle vignette and tone mapping
+  vec2 uv = frag / uRes;
+  col *= 0.75 + 0.25 * pow(16.0*uv.x*uv.y*(1.0-uv.x)*(1.0-uv.y), 0.2);
+  col = 1.0 - exp(-col * 1.6);
+  col = pow(col, vec3(0.92));
+  gl_FragColor = vec4(col, 1.0);
+}`;
+    function compile(type, src){
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; }
+      return s;
+    }
+    const v = compile(gl.VERTEX_SHADER, vs), f = compile(gl.FRAGMENT_SHADER, fs);
+    const prog = gl.createProgram();
+    if (v && f) { gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog); }
+    if (v && f && gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'a');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = n => gl.getUniformLocation(prog, n);
+      const uRes = U('uRes'), uTime = U('uTime'), uHorizon = U('uHorizon'), uSun = U('uSun'), uRise = U('uRise');
+
+      // Render below device resolution on big/dense screens to keep it smooth.
+      let scale = 1;
+      function resize(){
+        const dpr = Math.min(devicePixelRatio || 1, 1.5);
+        const px = innerWidth * innerHeight * dpr * dpr;
+        scale = dpr * Math.min(1, Math.sqrt(2200000 / px));
+        canvas.width = Math.round(innerWidth * scale);
+        canvas.height = Math.round(innerHeight * scale);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      addEventListener('resize', resize);
+      resize();
+
+      draw = (time, g, p) => {
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, time);
+        gl.uniform1f(uHorizon, 1 - HORIZON);
+        gl.uniform2f(uSun, canvas.width / 2, canvas.height - g.cy * scale);
+        gl.uniform1f(uRise, p);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+    }
+  }
+  if (!draw) canvas.style.display = 'none';
+
+  function frame(now){
+    const t = now - start;
+    if (!reduceMotion) progress = ease(Math.min(Math.max((t - DELAY) / RISE, 0), 1));
+    const g = updateSun(progress);
+    if (draw) draw(reduceMotion ? 20 : t / 1000, g, progress);
+    if (progress >= 1 && !shown) { shown = true; setTimeout(() => copy.classList.add('show'), reduceMotion ? 0 : 250); }
+    if (draw && !reduceMotion) requestAnimationFrame(frame);
+    else if (!shown || progress < 1) requestAnimationFrame(frame);
+  }
+  addEventListener('resize', () => { if (reduceMotion || !draw) { const g = updateSun(progress); if (draw) draw(20, g, progress); } });
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
