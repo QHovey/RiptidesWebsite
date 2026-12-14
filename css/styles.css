@@ -48,6 +48,7 @@ img { max-width: 100%; }
   font-family: var(--display); font-size: 1.6rem; letter-spacing: .08em; line-height: 1;
 }
 .brand img { width: 36px; height: 36px; }
+@media (max-width: 460px) { .brand span { display: none; } .nav-inner { gap: 12px; } }
 .menu {
   display: flex; align-items: center; gap: 4px;
   margin: 0 0 0 auto; padding: 0; list-style: none;
@@ -219,6 +220,8 @@ h2 {
 }
 .card h3 { margin: 0 0 .5rem; font-family: var(--display); font-weight: 400; font-size: 1.7rem; letter-spacing: .05em; line-height: 1.1; }
 .card p { margin: 0; color: var(--ink-soft); }
+.card p a { color: var(--sun); text-decoration-color: rgba(243,154,75,.5); text-underline-offset: 3px; }
+.card p a:hover, .card p a:focus-visible { text-decoration-color: var(--sun); }
 .card-foot { margin-top: auto; padding-top: 18px; }
 .partner {
   display: flex; align-items: center; gap: 12px;

@@ -6,7 +6,7 @@ The site is live at **https://www.riptidesclub.org**, served by GitHub Pages fro
 
 ## What's here
 
-A one-page site with a fixed top menu (Home, Who we are, Gallery, Store, Contact, Frontera, plus Instagram, Threads and Facebook links). The top of the page is a real-time WebGL ocean at dawn with the Riptides logo rising over the horizon like the sun. It falls back to a painted gradient if WebGL is unavailable, and skips the animation for visitors who prefer reduced motion.
+A one-page site with a fixed top menu (Home, Who we are, Gallery, Store, Contact, Frontera, plus Instagram, Threads, Facebook and Discord links). The top of the page is a real-time WebGL ocean at dawn with the Riptides logo rising over the horizon like the sun. It falls back to a painted gradient if WebGL is unavailable, and skips the animation for visitors who prefer reduced motion.
 
 - `index.html`: page content only.
 - `css/styles.css`: all styles.
