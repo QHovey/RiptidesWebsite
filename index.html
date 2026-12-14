@@ -6,274 +6,26 @@
 <title>Riptides Supporters Group · San Diego</title>
 <meta name="description" content="Riptides Supporters Group: uniting San Diego's communities through our shared passion for soccer.">
 <meta name="theme-color" content="#06111f">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/logos/favicon.png">
+<link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.riptidesclub.org/">
 <meta property="og:title" content="Riptides Supporters Group">
 <meta property="og:description" content="Uniting San Diego's communities through our shared passion for soccer.">
-<meta property="og:image" content="https://www.riptidesclub.org/assets/riptides-logo.png">
+<meta property="og:image" content="https://www.riptidesclub.org/assets/logos/riptides-logo.png">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --horizon: 56%;             /* where sea meets sky, as a fraction of the hero (kept in sync with the shader) */
-    --logo: min(44svh, 72vw, 460px);
-    --ink: #f6efe4;
-    --ink-soft: rgba(246,239,228,.72);
-    --navy: #06111f;
-    --navy-2: #0b1a30;
-    --sun: #f39a4b;
-    --line: rgba(246,239,228,.14);
-    --nav-h: 64px;
-    --display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  html, body { margin: 0; }
-  body {
-    background: var(--navy);
-    color: var(--ink);
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-    line-height: 1.6;
-  }
-  a { color: inherit; }
-  img { max-width: 100%; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* ---------- Top menu (fixed) ---------- */
-  .nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    padding-top: env(safe-area-inset-top, 0px);
-    background: linear-gradient(to bottom, rgba(6,17,31,.55), rgba(6,17,31,0));
-    transition: background .3s ease, box-shadow .3s ease;
-  }
-  .nav.solid {
-    background: rgba(6,17,31,.92);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    box-shadow: 0 1px 0 var(--line);
-  }
-  .nav-inner {
-    height: var(--nav-h);
-    max-width: 1200px; margin: 0 auto; padding: 0 20px;
-    display: flex; align-items: center; gap: 24px;
-  }
-  .brand {
-    display: flex; align-items: center; gap: 10px;
-    text-decoration: none;
-    font-family: var(--display); font-size: 1.6rem; letter-spacing: .08em; line-height: 1;
-  }
-  .brand img { width: 36px; height: 36px; }
-  .menu {
-    display: flex; align-items: center; gap: 4px;
-    margin: 0 0 0 auto; padding: 0; list-style: none;
-  }
-  .menu a {
-    display: block; padding: 8px 12px; border-radius: 6px;
-    text-decoration: none; font-size: .9rem; font-weight: 500;
-    letter-spacing: .06em; text-transform: uppercase;
-    color: var(--ink-soft);
-    transition: color .2s ease, background .2s ease;
-  }
-  .menu a:hover, .menu a:focus-visible { color: var(--ink); background: rgba(246,239,228,.08); }
-  .menu a.active { color: var(--sun); }
-  .menu .ext::after { content: " ↗"; font-size: .8em; opacity: .7; }
-  .socials { display: flex; align-items: center; gap: 2px; }
-  .social {
-    display: grid; place-items: center;
-    width: 40px; height: 40px; border-radius: 50%;
-    color: var(--ink); opacity: .85;
-    transition: opacity .2s ease, background .2s ease;
-  }
-  .social:hover, .social:focus-visible { opacity: 1; background: rgba(246,239,228,.1); }
-  .social img { width: 20px; height: 20px; display: block; filter: brightness(0) invert(1); }
-  .burger {
-    display: none; margin-left: auto;
-    width: 40px; height: 40px; border: 0; border-radius: 6px;
-    background: transparent; color: var(--ink); cursor: pointer;
-  }
-  .burger svg { width: 24px; height: 24px; }
-
-  @media (max-width: 880px) {
-    .burger { display: grid; place-items: center; }
-    .social { margin-left: 0; }
-    .menu {
-      position: absolute; left: 0; right: 0; top: 100%;
-      flex-direction: column; align-items: stretch; gap: 0;
-      margin: 0; padding: 8px 16px 16px;
-      background: rgba(6,17,31,.97);
-      box-shadow: 0 1px 0 var(--line), 0 20px 40px rgba(0,0,0,.4);
-    }
-    .menu a { padding: 14px 8px; font-size: 1rem; border-bottom: 1px solid var(--line); border-radius: 0; }
-    .menu li:last-child a { border-bottom: 0; }
-    .nav:not(.open) .menu { display: none; }
-    .nav.open { background: rgba(6,17,31,.97); }
-  }
-
-  /* ---------- Hero: ocean sunrise ---------- */
-  .hero {
-    position: relative;
-    height: 100vh; height: 100svh; min-height: 520px;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  /* Fallback if WebGL is unavailable: a painted dawn sea. */
-  .fallback {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse 30% 10% at 50% var(--horizon), rgba(255,170,80,.55), transparent 70%),
-      linear-gradient(to bottom, #0b1a36 0%, #3a3560 28%, #c4614a 48%, #f39a4b 56%, #2a4a66 56.2%, #0d2a44 70%, #051526 100%);
-  }
-  canvas#sea { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-
-  /* The sun-logo lives in a box that ends exactly at the horizon,
-     so it is clipped by the sea while it rises. */
-  .sky {
-    position: absolute; left: 0; right: 0; top: 0;
-    height: var(--horizon);
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .sun {
-    position: absolute; left: 50%; top: 100%;
-    width: var(--logo); height: var(--logo);
-    margin-left: calc(var(--logo) / -2);
-    will-change: transform;
-    filter: drop-shadow(0 0 28px rgba(255,170,70,.55)) drop-shadow(0 0 80px rgba(255,120,40,.35));
-  }
-  .sun img { width: 100%; height: 100%; display: block; }
-
-  .hero-copy {
-    position: absolute; left: 0; right: 0;
-    top: calc(var(--horizon) + 4%);
-    text-align: center;
-    padding: 0 16px;
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 1.4s ease, transform 1.4s ease;
-  }
-  .hero-copy.show { opacity: 1; transform: none; }
-  .hero-copy::before {
-    content: ""; position: absolute; z-index: -1;
-    left: 50%; top: -2rem; width: min(900px, 120vw); height: calc(100% + 4rem);
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(3,12,24,.45), transparent);
-    pointer-events: none;
-  }
-  .hero h1 {
-    margin: 0;
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(3rem, 11vw, 7.5rem);
-    letter-spacing: .08em;
-    line-height: 1;
-    text-shadow: 0 2px 24px rgba(0,0,0,.45), 0 0 40px rgba(255,150,60,.25);
-  }
-  .tag {
-    margin: .9rem 0 0;
-    font-size: clamp(.85rem, 2.4vw, 1.05rem);
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    opacity: .85;
-    text-shadow: 0 1px 10px rgba(0,0,0,.6);
-  }
-  .tag span { white-space: nowrap; }
-  @media (max-width: 560px) { .tag .dot { display: none; } .tag span { display: block; } .tag span + span { margin-top: .35rem; } }
-  .scroll-cue {
-    display: inline-block; margin-top: 1.6rem;
-    font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none;
-    color: var(--ink-soft);
-    border-bottom: 1px solid rgba(246,239,228,.35); padding-bottom: 2px;
-  }
-  .scroll-cue:hover, .scroll-cue:focus-visible { color: var(--ink); border-color: var(--ink); }
-
-  /* ---------- Content sections ---------- */
-  section.page {
-    scroll-margin-top: var(--nav-h);
-    padding: clamp(64px, 10vw, 120px) 20px;
-    border-top: 1px solid var(--line);
-  }
-  section.page:nth-of-type(even) { background: var(--navy-2); }
-  .wrap { max-width: 1100px; margin: 0 auto; }
-  .eyebrow {
-    margin: 0 0 .5rem;
-    font-size: .8rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
-    color: var(--sun);
-  }
-  h2 {
-    margin: 0 0 1.5rem;
-    font-family: var(--display); font-weight: 400;
-    font-size: clamp(2.6rem, 6vw, 4.2rem); letter-spacing: .05em; line-height: 1;
-  }
-  .lede { color: var(--ink-soft); max-width: 62ch; margin: 0 0 2rem; }
-
-  /* Home blurb, English + Spanish side by side */
-  .bilingual {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-    gap: clamp(24px, 5vw, 56px);
-  }
-  .bilingual article { position: relative; padding-left: 20px; border-left: 2px solid var(--sun); }
-  .bilingual .lang {
-    margin: 0 0 .6rem;
-    font-size: .75rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-  .bilingual p { margin: 0; font-size: clamp(1rem, 1.6vw, 1.1rem); line-height: 1.75; }
-
-  /* Placeholder cards */
-  .cards {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 20px;
-  }
-  .card {
-    padding: 24px; border-radius: 12px;
-    background: rgba(246,239,228,.04); border: 1px solid var(--line);
-  }
-  .card h3 { margin: 0 0 .4rem; font-family: var(--display); font-weight: 400; font-size: 1.7rem; letter-spacing: .05em; }
-  .card p { margin: 0; color: var(--ink-soft); }
-
-  .gallery {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-    gap: 12px;
-  }
-  .gallery .ph {
-    aspect-ratio: 4 / 3; border-radius: 10px;
-    display: grid; place-items: center;
-    background:
-      linear-gradient(160deg, rgba(243,154,75,.18), rgba(13,42,68,.6)),
-      var(--navy);
-    border: 1px dashed rgba(246,239,228,.2);
-    color: var(--ink-soft); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
-  }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 12px 22px; border-radius: 999px;
-    background: var(--sun); color: #1a0e04;
-    font-weight: 600; text-decoration: none; letter-spacing: .04em;
-    transition: transform .15s ease, filter .2s ease;
-  }
-  .btn:hover, .btn:focus-visible { filter: brightness(1.08); transform: translateY(-1px); }
-  .btn img { width: 18px; height: 18px; display: block; }
-  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid rgba(246,239,228,.4); }
-
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-  footer {
-    padding: 32px 20px calc(32px + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid var(--line);
-    text-align: center; font-size: .85rem; color: var(--ink-soft);
-  }
-</style>
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/nav.js" defer></script>
+<script src="js/ocean.js" defer></script>
 </head>
 <body>
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="#home" aria-label="Riptides home">
-        <img src="assets/favicon.png" alt="" width="36" height="36">
+        <img src="assets/logos/favicon.png" alt="" width="36" height="36">
         <span>Riptides</span>
       </a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -296,6 +48,12 @@
         <a class="social" href="https://www.threads.com/@riptides.club?xmt=AQG0HA1t4wbB_OGlMV-tn4O5K7ZmqTDv5k9hjecsX_ng_ws" target="_blank" rel="noopener" aria-label="Riptides on Threads">
           <img src="assets/icons/threads.svg" alt="" width="20" height="20">
         </a>
+        <a class="social" href="https://www.facebook.com/groups/3732742336959580/members" target="_blank" rel="noopener" aria-label="Riptides on Facebook">
+          <img src="assets/icons/facebook.svg" alt="" width="20" height="20">
+        </a>
+        <a class="social" href="https://discord.gg/vNhhw5Wjge" target="_blank" rel="noopener" aria-label="Riptides on Discord">
+          <img src="assets/icons/discord.svg" alt="" width="20" height="20">
+        </a>
       </div>
     </div>
   </header>
@@ -307,8 +65,8 @@
     <div class="sky" aria-hidden="true">
       <div class="sun" id="sun">
         <picture>
-          <source srcset="assets/riptides-logo.webp" type="image/webp">
-          <img src="assets/riptides-logo.png" alt="" width="900" height="900">
+          <source srcset="assets/logos/riptides-logo.webp" type="image/webp">
+          <img src="assets/logos/riptides-logo.png" alt="" width="900" height="900">
         </picture>
       </div>
     </div>
@@ -346,9 +104,26 @@
         <!-- TODO: replace placeholder copy with the group's story, leadership, and values. -->
         <p class="lede">Placeholder: a short history of the Riptides, how the group started, and what we stand for.</p>
         <div class="cards">
-          <div class="card"><h3>Matchdays</h3><p>Placeholder: where we meet, march, and sing.</p></div>
-          <div class="card"><h3>Community</h3><p>Placeholder: neighborhood events, drives, and partnerships.</p></div>
-          <div class="card"><h3>Membership</h3><p>Placeholder: how to join and what members get.</p></div>
+          <article class="card">
+            <h3>Matchdays</h3>
+            <p>Meet up before the game for a tailgate, walk into the stadium, and chant the whole 90 minutes.</p>
+          </article>
+          <article class="card">
+            <h3>Away matches</h3>
+            <p>Riptides watches all SDFC away matches at Hopnonymous in Kearny Mesa to support the club including special happy hour deals for Riptides members.</p>
+            <a class="card-foot partner" href="https://hopnonymousbrewing.com/locations/convoy-court/" target="_blank" rel="noopener">
+              <span class="partner-logo"><img src="assets/logos/hopnonymous.png" alt="" width="185" height="155"></span>
+              <span>Hopnonymous, Convoy Court ↗</span>
+            </a>
+          </article>
+          <article class="card">
+            <h3>Community</h3>
+            <p>Plenty of volunteer opportunities to give back to the community, engage in SDFC related events, and hang out.</p>
+          </article>
+          <article class="card">
+            <h3>Membership</h3>
+            <p>Membership is a yearly $25 fee purchased through <a href="https://group.chant.fan/fronterasd/join" target="_blank" rel="noopener">Frontera on the Chant app</a>. This will grant you access to the full Riptides discord and ability to buy SDFC season tickets.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -357,10 +132,25 @@
       <div class="wrap">
         <p class="eyebrow">Gallery · Galería</p>
         <h2>Gallery</h2>
-        <!-- TODO: replace placeholder tiles with photos in assets/gallery/. -->
         <div class="gallery">
-          <div class="ph">Photo</div><div class="ph">Photo</div><div class="ph">Photo</div>
-          <div class="ph">Photo</div><div class="ph">Photo</div><div class="ph">Photo</div>
+          <figure>
+            <a href="assets/gallery_media/riptides.jpg" target="_blank" rel="noopener">
+              <img src="assets/gallery_media/riptides.jpg" alt="Three Riptides members in San Diego FC gear posing beside a large chrome SD soccer ball sculpture on matchday" width="2048" height="1465" loading="lazy">
+            </a>
+            <figcaption>Matchday</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/gallery_media/riptides2.jpg" target="_blank" rel="noopener">
+              <img src="assets/gallery_media/riptides2.jpg" alt="Riptides members, several in Riptides shirts, volunteering at a food bank in front of a map of San Diego County" width="2048" height="1536" loading="lazy">
+            </a>
+            <figcaption>Volunteering at the food bank</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/gallery_media/riptides_sockers.jpg" target="_blank" rel="noopener">
+              <img class="pos-faces" src="assets/gallery_media/riptides_sockers.jpg" alt="A large group of Riptides at a San Diego Sockers game holding MASL Champions 2025-2026 banners" width="1536" height="2048" loading="lazy">
+            </a>
+            <figcaption>Cheering on the Sockers</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -372,7 +162,7 @@
         <!-- TODO: add merch or link out to the store once it exists. -->
         <p class="lede">Scarves, shirts, and more are on the way. Follow us on Instagram to hear when the store opens.</p>
         <div class="actions">
-          <a class="btn ghost" href="https://www.instagram.com/riptides.club/?hl=en" target="_blank" rel="noopener">Get notified on Instagram</a>
+          <a class="btn" href="https://www.instagram.com/riptides.club/?hl=en" target="_blank" rel="noopener">Get notified on Instagram</a>
         </div>
       </div>
     </section>
@@ -382,13 +172,24 @@
         <p class="eyebrow">Contact · Contacto</p>
         <h2>Contact</h2>
         <!-- TODO: add an email address or contact form if wanted. -->
-        <p class="lede">The fastest way to reach us is a DM on Instagram.</p>
+        <p class="lede">The best way to reach us is through Instagram or Discord.</p>
         <div class="actions">
           <a class="btn" href="https://www.instagram.com/riptides.club/?hl=en" target="_blank" rel="noopener">
             <img src="assets/icons/instagram.svg" alt="" width="18" height="18">
             @riptides.club
           </a>
-          <a class="btn ghost" href="https://x.com/riptides_club" target="_blank" rel="noopener">X / Twitter</a>
+          <a class="btn" href="https://www.threads.com/@riptides.club?xmt=AQG0HA1t4wbB_OGlMV-tn4O5K7ZmqTDv5k9hjecsX_ng_ws" target="_blank" rel="noopener">
+            <img src="assets/icons/threads.svg" alt="" width="18" height="18">
+            Threads
+          </a>
+          <a class="btn" href="https://www.facebook.com/groups/3732742336959580/members" target="_blank" rel="noopener">
+            <img src="assets/icons/facebook.svg" alt="" width="18" height="18">
+            Facebook group
+          </a>
+          <a class="btn" href="https://discord.gg/vNhhw5Wjge" target="_blank" rel="noopener">
+            <img src="assets/icons/discord.svg" alt="" width="18" height="18">
+            Discord
+          </a>
         </div>
       </div>
     </section>
@@ -398,253 +199,5 @@
     © <span id="year">2026</span> Riptides Supporters Group · San Diego
   </footer>
 
-<script>
-(() => {
-  // ---------- Menu ----------
-  const nav = document.getElementById('nav');
-  const burger = document.getElementById('burger');
-  const menu = document.getElementById('menu');
-  const hero = document.getElementById('hero');
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  function setOpen(open) {
-    nav.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  burger.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
-  menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
-
-  // Solid menu background once we scroll past the top of the hero.
-  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // Highlight the menu item for the section in view.
-  const links = [...menu.querySelectorAll('a[href^="#"]')];
-  const spy = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-    }
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('section.page').forEach(s => spy.observe(s));
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && e.intersectionRatio > 0.5) links.forEach(a => a.classList.remove('active'));
-  }, { threshold: [0.5] }).observe(hero);
-
-  // ---------- Sunrise ----------
-  const HORIZON = 0.56;      // fraction of hero height from the top (matches --horizon)
-  const DELAY = 400;          // ms before the sun starts rising
-  const RISE = 4200;          // ms for the full rise
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const sun = document.getElementById('sun');
-  const copy = document.getElementById('hero-copy');
-  const canvas = document.getElementById('sea');
-  const start = performance.now();
-  let progress = reduceMotion ? 1 : 0;
-  let shown = false;
-  let heroVisible = true;
-
-  const ease = t => 0.5 - 0.5 * Math.cos(Math.PI * t);   // slow start, slow finish, like a real sunrise
-  const heroW = () => hero.clientWidth;
-  const heroH = () => hero.clientHeight;
-
-  // Logo geometry in CSS pixels: returns the sun centre (for the shader) and the translate.
-  function sunGeometry(p) {
-    const vh = heroH(), vw = heroW();
-    const size = Math.min(0.44 * innerHeight, 0.72 * vw, 460);
-    const horizonY = HORIZON * vh;
-    // Start fully below the horizon; finish with the bottom edge well clear of it.
-    const finalCentre = horizonY - size * 0.5 - Math.min(0.06 * vh, 48);
-    const startCentre = horizonY + size * 0.5;
-    const cy = startCentre + (finalCentre - startCentre) * p;
-    return { size, cy, translate: cy - size * 0.5 - horizonY };
-  }
-
-  function updateSun(p) {
-    const g = sunGeometry(p);
-    sun.style.transform = `translateY(${g.translate}px)`;
-    // the sun warms and brightens as it clears the haze
-    sun.style.opacity = String(0.82 + 0.18 * p);
-    sun.firstElementChild.style.filter = `brightness(${0.72 + 0.28 * p}) saturate(${1.25 - 0.25 * p})`;
-    return g;
-  }
-
-  // ---------- WebGL ocean ----------
-  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false });
-  let draw = null;
-
-  if (gl) {
-    const vs = `attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
-    const fs = `
-precision highp float;
-uniform vec2 uRes;
-uniform float uTime;
-uniform float uHorizon;   // horizon height from the bottom, as a fraction of height
-uniform vec2 uSun;        // sun centre in pixels (from bottom-left)
-uniform float uRise;      // 0..1
-
-const float FOV = 1.25;
-
-vec3 rayDir(vec2 frag){
-  vec2 p = (frag - 0.5*uRes) / uRes.y;
-  p.y -= (uHorizon - 0.5);
-  return normalize(vec3(p.x, p.y, -FOV));
-}
-
-vec3 sunDir(){ return rayDir(uSun); }
-
-// Sky: night-blue overhead, warming toward the horizon and around the sun as it rises.
-vec3 sky(vec3 d){
-  vec3 s = sunDir();
-  float y = max(d.y, 0.0);
-  float r = uRise;
-  vec3 zenith  = mix(vec3(0.01,0.03,0.09), vec3(0.04,0.13,0.32), r);
-  vec3 mid     = mix(vec3(0.08,0.07,0.18), vec3(0.22,0.25,0.44), r);
-  vec3 horizon = mix(vec3(0.50,0.18,0.12), vec3(1.00,0.52,0.24), r);
-  vec3 col = mix(horizon, mid, smoothstep(0.0, 0.12, y));
-  col = mix(col, zenith, smoothstep(0.08, 0.45, y));
-  float sd = max(dot(d, s), 0.0);
-  float glowAmt = 0.35 + 0.65*r;
-  col += vec3(1.0,0.55,0.20) * pow(sd, 6.0)  * 0.45 * glowAmt;
-  col += vec3(1.0,0.75,0.40) * pow(sd, 60.0) * 0.60 * glowAmt;
-  // horizon band brightest beneath the sun
-  col += vec3(1.0,0.45,0.18) * exp(-y*30.0) * pow(max(dot(normalize(vec3(d.x,0.0,d.z)), normalize(vec3(s.x,0.0,s.z))),0.0), 8.0) * 0.5 * glowAmt;
-  return col;
-}
-
-// Ocean height: a sum of travelling waves with sharpened crests.
-float waves(vec2 p, int oct){
-  float h = 0.0, amp = 0.55, freq = 0.16, speed = 1.1;
-  float ang = 0.35;
-  float t = uTime;
-  for (int i = 0; i < 11; i++){
-    if (i >= oct) break;
-    vec2 dir = vec2(cos(ang), sin(ang));
-    float x = dot(dir, p) * freq + t * speed;
-    float w = exp(sin(x) - 1.0);            // peaky crests, flat troughs
-    h += w * amp;
-    p += dir * w * amp * 0.35;               // nudge sample point: chops neighbouring waves
-    amp *= 0.72; freq *= 1.24; speed *= 1.09;
-    ang += 2.39996;                          // golden-angle spread of directions
-  }
-  return h;
-}
-
-vec3 normalAt(vec2 p, float dist){
-  int oct = dist < 30.0 ? 11 : (dist < 80.0 ? 8 : 5);
-  float e = 0.02 + dist * 0.0025;
-  float h  = waves(p, oct);
-  float hx = waves(p + vec2(e,0.0), oct);
-  float hz = waves(p + vec2(0.0,e), oct);
-  vec3 n = normalize(vec3((h - hx) * 1.7, e, (h - hz) * 1.7));
-  // flatten normals with distance to avoid shimmering aliasing near the horizon
-  return normalize(mix(n, vec3(0.0,1.0,0.0), smoothstep(40.0, 600.0, dist) * 0.85));
-}
-
-void main(){
-  vec2 frag = gl_FragCoord.xy;
-  vec3 d = rayDir(frag);
-  vec3 col;
-
-  if (d.y >= 0.0){
-    col = sky(d);
-  } else {
-    const float camH = 4.5;
-    float dist = camH / -d.y;
-    vec3 hit = vec3(0.0, camH, 0.0) + d * dist;
-    vec3 n = normalAt(hit.xz, dist);
-    vec3 r = reflect(d, n);
-    r.y = abs(r.y);
-    float fres = 0.04 + 0.96 * pow(1.0 - max(dot(-d, n), 0.0), 5.0);
-    vec3 refl = sky(r) * 0.85;
-    vec3 s = sunDir();
-    // glitter path under the sun
-    float spec = pow(max(dot(r, s), 0.0), 900.0) * 6.0 + pow(max(dot(r, s), 0.0), 120.0) * 0.6;
-    refl += vec3(1.0,0.78,0.50) * spec * (0.25 + 0.75*uRise);
-    vec3 deep = mix(vec3(0.004,0.02,0.05), vec3(0.01,0.09,0.17), uRise);
-    // a hint of light through wave crests
-    float sss = pow(max(dot(n, -normalize(vec3(s.x,0.0,s.z))), 0.0), 2.0) * (0.3 + 0.7*uRise);
-    col = mix(deep + vec3(0.0,0.10,0.12)*sss, refl, fres);
-    // haze toward the horizon
-    float fog = 1.0 - exp(-dist * 0.0018);
-    col = mix(col, sky(normalize(vec3(d.x, 0.0, d.z))), fog);
-  }
-
-  // gentle vignette and tone mapping
-  vec2 uv = frag / uRes;
-  col *= 0.75 + 0.25 * pow(16.0*uv.x*uv.y*(1.0-uv.x)*(1.0-uv.y), 0.2);
-  col = 1.0 - exp(-col * 1.6);
-  col = pow(col, vec3(0.92));
-  gl_FragColor = vec4(col, 1.0);
-}`;
-    function compile(type, src){
-      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; }
-      return s;
-    }
-    const v = compile(gl.VERTEX_SHADER, vs), f = compile(gl.FRAGMENT_SHADER, fs);
-    const prog = gl.createProgram();
-    if (v && f) { gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog); }
-    if (v && f && gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      gl.useProgram(prog);
-      const buf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
-      const loc = gl.getAttribLocation(prog, 'a');
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      const U = n => gl.getUniformLocation(prog, n);
-      const uRes = U('uRes'), uTime = U('uTime'), uHorizon = U('uHorizon'), uSun = U('uSun'), uRise = U('uRise');
-
-      // Render below device resolution on big/dense screens to keep it smooth.
-      let scale = 1;
-      function resize(){
-        const dpr = Math.min(devicePixelRatio || 1, 1.5);
-        const w = heroW(), h = heroH();
-        const px = w * h * dpr * dpr;
-        scale = dpr * Math.min(1, Math.sqrt(2200000 / px));
-        canvas.width = Math.round(w * scale);
-        canvas.height = Math.round(h * scale);
-        gl.viewport(0, 0, canvas.width, canvas.height);
-      }
-      addEventListener('resize', resize);
-      resize();
-
-      draw = (time, g, p) => {
-        gl.uniform2f(uRes, canvas.width, canvas.height);
-        gl.uniform1f(uTime, time);
-        gl.uniform1f(uHorizon, 1 - HORIZON);
-        gl.uniform2f(uSun, canvas.width / 2, canvas.height - g.cy * scale);
-        gl.uniform1f(uRise, p);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      };
-    }
-  }
-  if (!draw) canvas.style.display = 'none';
-
-  // Pause the ocean while the hero is scrolled out of view.
-  let rafPending = false;
-  function schedule(){ if (!rafPending) { rafPending = true; requestAnimationFrame(frame); } }
-  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; if (heroVisible) schedule(); }).observe(hero);
-
-  function frame(now){
-    rafPending = false;
-    const t = now - start;
-    if (!reduceMotion) progress = ease(Math.min(Math.max((t - DELAY) / RISE, 0), 1));
-    const g = updateSun(progress);
-    if (draw) draw(reduceMotion ? 20 : t / 1000, g, progress);
-    if (progress >= 1 && !shown) { shown = true; setTimeout(() => copy.classList.add('show'), reduceMotion ? 0 : 150); }
-    if (!heroVisible) return;
-    if (draw && !reduceMotion) schedule();
-    else if (!shown || progress < 1) schedule();
-  }
-  addEventListener('resize', () => { if (reduceMotion || !draw) { const g = updateSun(progress); if (draw) draw(20, g, progress); } });
-  schedule();
-})();
-</script>
 </body>
 </html>
