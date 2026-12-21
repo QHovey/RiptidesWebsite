@@ -2,20 +2,165 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Riptides Supporters Group · San Diego</title>
-<!-- The site lives in pages/. This file only forwards the root URL (www.riptidesclub.org) to the home page. -->
 <meta name="description" content="Riptides Supporters Group: uniting San Diego's communities through our shared passion for soccer.">
+<meta name="theme-color" content="#06111f">
+<link rel="icon" type="image/png" href="assets/logos/favicon.png">
+<link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.riptidesclub.org/">
 <meta property="og:title" content="Riptides Supporters Group">
 <meta property="og:description" content="Uniting San Diego's communities through our shared passion for soccer.">
 <meta property="og:image" content="https://www.riptidesclub.org/assets/logos/riptides-logo.png">
-<link rel="icon" type="image/png" href="assets/logos/favicon.png">
-<link rel="canonical" href="https://www.riptidesclub.org/pages/home.html">
-<script>location.replace('pages/home.html' + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=pages/home.html">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/site.js" defer></script>
+<script src="js/nav.js" defer></script>
+<script src="js/ocean.js" defer></script>
 </head>
 <body>
-  <p><a href="pages/home.html">Go to the Riptides home page</a></p>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Riptides home">
+        <img src="assets/logos/favicon.png" alt="" width="36" height="36">
+        <span>Riptides</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav aria-label="Main">
+        <ul class="menu" id="menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#who-we-are">Who we are</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="pages/chants.html">Chants</a></li>
+          <li><a href="#store">Store</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="ext" href="https://www.thefronterasd.com/" target="_blank" rel="noopener">Frontera</a></li>
+        </ul>
+      </nav>
+      <div class="socials" id="nav-socials"></div><!-- filled in by js/site.js -->
+    </div>
+  </header>
+
+  <div class="hero" id="hero">
+    <div class="fallback" aria-hidden="true"></div>
+    <canvas id="sea" aria-hidden="true"></canvas>
+
+    <div class="sky" aria-hidden="true">
+      <div class="sun" id="sun">
+        <picture>
+          <source srcset="assets/logos/riptides-logo.webp" type="image/webp">
+          <img src="assets/logos/riptides-logo.png" alt="" width="900" height="900">
+        </picture>
+      </div>
+    </div>
+
+    <div class="hero-copy" id="hero-copy">
+      <span class="sr-only">Riptides Supporters Group logo rising like the sun over the ocean.</span>
+      <h1>Riptides</h1>
+      <p class="tag"><span>Supporters Group</span><span class="dot"> · </span><span>San Diego</span></p>
+      <a class="scroll-cue" href="#home">Join the movement ↓</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="page" id="home">
+      <div class="wrap">
+        <p class="eyebrow">Home · Inicio</p>
+        <h2>One city. One passion.</h2>
+        <div class="bilingual">
+          <article lang="en">
+            <p class="lang">English</p>
+            <p>As Riptides, we transcend traditional fandom to forge unity and connections across San Diego's diverse communities through our shared passion for soccer. Our commitment goes beyond the game; we actively engage in creating positive change and strengthening bonds within each neighborhood. Join us to experience the joy and camaraderie of being part of a movement that celebrates both the beautiful game and the power of community!</p>
+          </article>
+          <article lang="es">
+            <p class="lang">Español</p>
+            <p>Trascendemos la afición tradicional para forjar unidad y conexiones entre las diversas comunidades de San Diego a través de nuestra pasión compartida por el fútbol. Nuestro compromiso va más allá del juego; participamos activamente en la creación de un cambio positivo y el fortalecimiento de los lazos dentro de cada barrio. Únete a nosotros para experimentar la alegría y la camaradería de formar parte de un movimiento que celebra tanto el deporte como el poder de la comunidad.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="who-we-are">
+      <div class="wrap">
+        <p class="eyebrow">Who we are · Quiénes somos</p>
+        <h2>Who we are</h2>
+        <!-- TODO: replace placeholder copy with the group's story, leadership, and values. -->
+        <p class="lede">Placeholder: a short history of the Riptides, how the group started, and what we stand for.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Matchdays</h3>
+            <p>Meet up before the game for a tailgate, walk into the stadium, and chant the whole 90 minutes.</p>
+          </article>
+          <article class="card">
+            <h3>Away matches</h3>
+            <p>Riptides watches all SDFC away matches at Hopnonymous in Kearny Mesa to support the club including special happy hour deals for Riptides members.</p>
+            <a class="card-foot partner" href="https://hopnonymousbrewing.com/locations/convoy-court/" target="_blank" rel="noopener">
+              <span class="partner-logo"><img src="assets/logos/hopnonymous.png" alt="" width="185" height="155"></span>
+              <span>Hopnonymous, Convoy Court ↗</span>
+            </a>
+          </article>
+          <article class="card">
+            <h3>Community</h3>
+            <p>Plenty of volunteer opportunities to give back to the community, engage in SDFC related events, and hang out.</p>
+          </article>
+          <article class="card">
+            <h3>Membership</h3>
+            <p>Membership is a yearly $25 fee purchased through <a href="https://group.chant.fan/fronterasd/join" target="_blank" rel="noopener">Frontera on the Chant app</a>. This will grant you access to the full Riptides discord and ability to buy SDFC season tickets.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="gallery">
+      <div class="wrap">
+        <p class="eyebrow">Gallery · Galería</p>
+        <h2>Gallery</h2>
+        <div class="gallery">
+          <a href="assets/gallery_media/riptides.jpg" target="_blank" rel="noopener">
+            <img src="assets/gallery_media/riptides.jpg" alt="Three Riptides members in San Diego FC gear posing beside a large chrome SD soccer ball sculpture on matchday" width="2048" height="1465" loading="lazy">
+          </a>
+          <a href="assets/gallery_media/riptides2.jpg" target="_blank" rel="noopener">
+            <img src="assets/gallery_media/riptides2.jpg" alt="Riptides members, several in Riptides shirts, volunteering at a food bank in front of a map of San Diego County" width="2048" height="1536" loading="lazy">
+          </a>
+          <a href="assets/gallery_media/riptides_sockers.jpg" target="_blank" rel="noopener">
+            <img class="pos-faces" src="assets/gallery_media/riptides_sockers.jpg" alt="A large group of Riptides at a San Diego Sockers game holding MASL Champions 2025-2026 banners" width="1536" height="2048" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="store">
+      <div class="wrap">
+        <p class="eyebrow">Store · Tienda</p>
+        <h2>Store</h2>
+        <!-- TODO: add merch or link out to the store once it exists. -->
+        <p class="lede">Scarves, shirts, and more are on the way. Follow us on Instagram to hear when the store opens.</p>
+        <div class="actions">
+          <a class="btn" data-social="instagram">Get notified on Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="contact">
+      <div class="wrap">
+        <p class="eyebrow">Contact · Contacto</p>
+        <h2>Contact</h2>
+        <!-- TODO: add an email address or contact form if wanted. -->
+        <p class="lede">The best way to reach us is through Instagram or Discord.</p>
+        <div class="actions" id="contact-socials"></div><!-- filled in by js/site.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year">2026</span> Riptides Supporters Group · San Diego
+  </footer>
+
 </body>
 </html>
