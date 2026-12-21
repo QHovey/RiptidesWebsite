@@ -6,8 +6,9 @@
   const hero = document.getElementById('hero');
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Home dropdown. Mouse users get it on hover (CSS); on touch screens the first tap
-  // on Home opens it and a second tap goes to Home.
+  // Home dropdown. Mouse users get it on hover (CSS). On touch screens on the home page,
+  // the first tap on Home opens it and a second tap goes to Home; from other pages
+  // (where Home links back to the home page) a tap goes straight home.
   const top = menu.querySelector('.menu-top');
   const sub = top.parentElement;
   const canHover = matchMedia('(hover: hover)');
@@ -18,7 +19,8 @@
   sub.addEventListener('mouseenter', () => { if (canHover.matches) setSub(true); });
   sub.addEventListener('mouseleave', () => { if (canHover.matches) setSub(false); });
   top.addEventListener('click', e => {
-    if (!canHover.matches && !sub.classList.contains('open')) { e.preventDefault(); setSub(true); }
+    const onHomePage = top.getAttribute('href').startsWith('#');
+    if (onHomePage && !canHover.matches && !sub.classList.contains('open')) { e.preventDefault(); setSub(true); }
   });
   addEventListener('click', e => { if (!sub.contains(e.target) || e.target.closest('.submenu a')) setSub(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') setSub(false); });
