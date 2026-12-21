@@ -16,6 +16,9 @@
   menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 
+  // Pages without the ocean hero (e.g. chants.html) keep the solid menu and set the active link in their HTML.
+  if (!hero) return;
+
   // Solid menu background once we scroll past the top of the hero.
   const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true });

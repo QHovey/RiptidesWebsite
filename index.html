@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<script src="js/site.js" defer></script>
 <script src="js/nav.js" defer></script>
 <script src="js/ocean.js" defer></script>
 </head>
@@ -36,25 +37,13 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#who-we-are">Who we are</a></li>
           <li><a href="#gallery">Gallery</a></li>
+          <li><a href="pages/chants.html">Chants</a></li>
           <li><a href="#store">Store</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a class="ext" href="https://www.thefronterasd.com/" target="_blank" rel="noopener">Frontera</a></li>
         </ul>
       </nav>
-      <div class="socials">
-        <a class="social" href="https://www.instagram.com/riptides.club/?hl=en" target="_blank" rel="noopener" aria-label="Riptides on Instagram">
-          <img src="assets/icons/instagram.svg" alt="" width="20" height="20">
-        </a>
-        <a class="social" href="https://www.threads.com/@riptides.club?xmt=AQG0HA1t4wbB_OGlMV-tn4O5K7ZmqTDv5k9hjecsX_ng_ws" target="_blank" rel="noopener" aria-label="Riptides on Threads">
-          <img src="assets/icons/threads.svg" alt="" width="20" height="20">
-        </a>
-        <a class="social" href="https://www.facebook.com/groups/3732742336959580/members" target="_blank" rel="noopener" aria-label="Riptides on Facebook">
-          <img src="assets/icons/facebook.svg" alt="" width="20" height="20">
-        </a>
-        <a class="social" href="https://discord.gg/vNhhw5Wjge" target="_blank" rel="noopener" aria-label="Riptides on Discord">
-          <img src="assets/icons/discord.svg" alt="" width="20" height="20">
-        </a>
-      </div>
+      <div class="socials" id="nav-socials"></div><!-- filled in by js/site.js -->
     </div>
   </header>
 
@@ -133,24 +122,15 @@
         <p class="eyebrow">Gallery · Galería</p>
         <h2>Gallery</h2>
         <div class="gallery">
-          <figure>
-            <a href="assets/gallery_media/riptides.jpg" target="_blank" rel="noopener">
-              <img src="assets/gallery_media/riptides.jpg" alt="Three Riptides members in San Diego FC gear posing beside a large chrome SD soccer ball sculpture on matchday" width="2048" height="1465" loading="lazy">
-            </a>
-            <figcaption>Matchday</figcaption>
-          </figure>
-          <figure>
-            <a href="assets/gallery_media/riptides2.jpg" target="_blank" rel="noopener">
-              <img src="assets/gallery_media/riptides2.jpg" alt="Riptides members, several in Riptides shirts, volunteering at a food bank in front of a map of San Diego County" width="2048" height="1536" loading="lazy">
-            </a>
-            <figcaption>Volunteering at the food bank</figcaption>
-          </figure>
-          <figure>
-            <a href="assets/gallery_media/riptides_sockers.jpg" target="_blank" rel="noopener">
-              <img class="pos-faces" src="assets/gallery_media/riptides_sockers.jpg" alt="A large group of Riptides at a San Diego Sockers game holding MASL Champions 2025-2026 banners" width="1536" height="2048" loading="lazy">
-            </a>
-            <figcaption>Cheering on the Sockers</figcaption>
-          </figure>
+          <a href="assets/gallery_media/riptides.jpg" target="_blank" rel="noopener">
+            <img src="assets/gallery_media/riptides.jpg" alt="Three Riptides members in San Diego FC gear posing beside a large chrome SD soccer ball sculpture on matchday" width="2048" height="1465" loading="lazy">
+          </a>
+          <a href="assets/gallery_media/riptides2.jpg" target="_blank" rel="noopener">
+            <img src="assets/gallery_media/riptides2.jpg" alt="Riptides members, several in Riptides shirts, volunteering at a food bank in front of a map of San Diego County" width="2048" height="1536" loading="lazy">
+          </a>
+          <a href="assets/gallery_media/riptides_sockers.jpg" target="_blank" rel="noopener">
+            <img class="pos-faces" src="assets/gallery_media/riptides_sockers.jpg" alt="A large group of Riptides at a San Diego Sockers game holding MASL Champions 2025-2026 banners" width="1536" height="2048" loading="lazy">
+          </a>
         </div>
       </div>
     </section>
@@ -162,7 +142,7 @@
         <!-- TODO: add merch or link out to the store once it exists. -->
         <p class="lede">Scarves, shirts, and more are on the way. Follow us on Instagram to hear when the store opens.</p>
         <div class="actions">
-          <a class="btn" href="https://www.instagram.com/riptides.club/?hl=en" target="_blank" rel="noopener">Get notified on Instagram</a>
+          <a class="btn" data-social="instagram">Get notified on Instagram</a>
         </div>
       </div>
     </section>
@@ -173,24 +153,7 @@
         <h2>Contact</h2>
         <!-- TODO: add an email address or contact form if wanted. -->
         <p class="lede">The best way to reach us is through Instagram or Discord.</p>
-        <div class="actions">
-          <a class="btn" href="https://www.instagram.com/riptides.club/?hl=en" target="_blank" rel="noopener">
-            <img src="assets/icons/instagram.svg" alt="" width="18" height="18">
-            @riptides.club
-          </a>
-          <a class="btn" href="https://www.threads.com/@riptides.club?xmt=AQG0HA1t4wbB_OGlMV-tn4O5K7ZmqTDv5k9hjecsX_ng_ws" target="_blank" rel="noopener">
-            <img src="assets/icons/threads.svg" alt="" width="18" height="18">
-            Threads
-          </a>
-          <a class="btn" href="https://www.facebook.com/groups/3732742336959580/members" target="_blank" rel="noopener">
-            <img src="assets/icons/facebook.svg" alt="" width="18" height="18">
-            Facebook group
-          </a>
-          <a class="btn" href="https://discord.gg/vNhhw5Wjge" target="_blank" rel="noopener">
-            <img src="assets/icons/discord.svg" alt="" width="18" height="18">
-            Discord
-          </a>
-        </div>
+        <div class="actions" id="contact-socials"></div><!-- filled in by js/site.js -->
       </div>
     </section>
   </main>
