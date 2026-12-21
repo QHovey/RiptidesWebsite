@@ -63,6 +63,7 @@ img { display: block; max-width: 100%; }
   .menu { gap: 0; }
   .menu > li > a { padding: 8px; }
   .socials { gap: 0; }
+  .frontera img { height: 22px; }
   .social { width: 36px; height: 36px; }
 }
 .menu {
@@ -106,7 +107,7 @@ img { display: block; max-width: 100%; }
 .submenu a { padding: 10px 12px; }
 
 .menu .frontera { display: flex; align-items: center; gap: 8px; }
-.frontera img { flex: none; width: 28px; height: 28px; }
+.frontera img { flex: none; width: auto; height: 28px; filter: brightness(0) invert(1); }   /* navy logo, shown white like the social icons */
 @media (max-width: 640px) { .frontera span, .frontera::after { display: none; } }
 
 
