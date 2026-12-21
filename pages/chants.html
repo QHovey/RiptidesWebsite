@@ -28,18 +28,24 @@
         <img src="../assets/logos/favicon.png" alt="" width="36" height="36">
         <span>Riptides</span>
       </a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
       <nav aria-label="Main">
         <ul class="menu" id="menu">
-          <li><a href="../#home">Home</a></li>
-          <li><a href="../#who-we-are">Who we are</a></li>
-          <li><a href="../#gallery">Gallery</a></li>
-          <li><a class="active" href="chants.html" aria-current="page">Chants</a></li>
-          <li><a href="../#store">Store</a></li>
-          <li><a href="../#contact">Contact</a></li>
-          <li><a class="ext" href="https://www.thefronterasd.com/" target="_blank" rel="noopener">Frontera</a></li>
+          <li class="has-sub">
+            <!-- Hover (or tap on touch screens) shows the page's sections -->
+            <a class="menu-top" href="../#home" aria-haspopup="true" aria-expanded="false" aria-controls="submenu">Home</a>
+            <ul class="submenu" id="submenu">
+              <li><a href="../#who-we-are">Who we are</a></li>
+              <li><a href="../#gallery">Gallery</a></li>
+              <li><a class="active" href="chants.html" aria-current="page">Chants</a></li>
+              <li><a href="../#store">Store</a></li>
+              <li><a href="../#contact">Contact</a></li>
+            </ul>
+          </li>
+          <li>
+            <a class="ext frontera" href="https://www.thefronterasd.com/" target="_blank" rel="noopener" aria-label="Frontera">
+              <img src="../assets/logos/FronteraMain.avif" alt="" width="28" height="28"><span>Frontera</span>
+            </a>
+          </li>
         </ul>
       </nav>
       <div class="socials" id="nav-socials"></div><!-- filled in by js/site.js -->
@@ -55,127 +61,127 @@
         <div class="chants">
           <article class="card chant">
             <h3>We Are San Diego Football Club</h3>
-            <p>We are San Diego Football Club!<br>
-              Ole Ole,<br>
-              Azule Y Chrome !</p>
+            <p>WE ARE SAN DIEGO FOOTBALL CLUB!<br>
+              OLE OLE,<br>
+              AZULE Y CHROME !</p>
           </article>
           <article class="card chant">
             <h3>Dale Dale</h3>
-            <p>Dale Dale Dale San Diego<br>
-              Dale Dale Dale San Diego<br>
-              Daleee San Diego</p>
+            <p>DALE DALE DALE SAN DIEGO<br>
+              DALE DALE DALE SAN DIEGO<br>
+              DALEEE SAN DIEGO</p>
           </article>
           <article class="card chant">
             <h3>Dicen Que Estamos Locos</h3>
-            <p>dicen que estamos locos de la cabeza<br>
-              pero a San Diego no le interesa<br>
-              tomamos vino tinto de ensenada<br>
-              y nos fumamos toda la marijuana<br>
-              ohhh San Diegoo</p>
+            <p>DICEN QUE ESTAMOS LOCOS DE LA CABEZA<br>
+              PERO A SAN DIEGO NO LE INTERESA<br>
+              TOMAMOS VINO TINTO DE ENSENADA<br>
+              Y NOS FUMAMOS TODA LA MARIJUANA<br>
+              OHHH SAN DIEGOO</p>
           </article>
           <article class="card chant">
             <h3>SD Give It All You Got</h3>
-            <p>SD give it all you got<br>
-              La banda siempre aqui estara<br>
-              Our passion is undefeated<br>
-              Our love for you will never die<br>
-              Ooooo Ooooo Oooo Oooo x4</p>
+            <p>SD GIVE IT ALL YOU GOT<br>
+              LA BANDA SIEMPRE AQUI ESTARA<br>
+              OUR PASSION IS UNDEFEATED<br>
+              OUR LOVE FOR YOU WILL NEVER DIE<br>
+              OOOOO OOOOO OOOO OOOO x4</p>
           </article>
           <article class="card chant">
             <h3>America’s Finest City</h3>
-            <p>America's Finest City de donde soy,<br>
-              Con el trapo y el bombo borracho<br>
-              voOOyyy<br>
-              Alentar al azul con el corazón,<br>
-              El que pondrá los huevos pa ser<br>
-              Campeon<br>
-              Dale dale azul y chrome<br>
-              Dale dale azul y chrome<br>
-              Dale dale San DiegOOoo</p>
+            <p>AMERICA'S FINEST CITY DE DONDE SOY,<br>
+              CON EL TRAPO Y EL BOMBO BORRACHO<br>
+              VOOOYYY<br>
+              ALENTAR AL AZUL CON EL CORAZÓN,<br>
+              EL QUE PONDRÁ LOS HUEVOS PA SER<br>
+              CAMPEON<br>
+              DALE DALE AZUL Y CHROME<br>
+              DALE DALE AZUL Y CHROME<br>
+              DALE DALE SAN DIEGOOOO</p>
           </article>
           <article class="card chant">
             <h3>Vamo Vamo San Diego</h3>
-            <p>Vamo Vamo San Diego<br>
-              Vamo Vamo A Ganar<br>
-              Una Vez Mas<br>
-              Te Venimos a Alentar</p>
+            <p>VAMO VAMO SAN DIEGO<br>
+              VAMO VAMO A GANAR<br>
+              UNA VEZ MAS<br>
+              TE VENIMOS A ALENTAR</p>
           </article>
           <article class="card chant">
             <h3>Yo Quiero Tomar</h3>
-            <p>Yo quiero tomar<br>
-              Y con la banda alentar<br>
-              Yo quiero cerveza<br>
-              Y que sudes la camiseta<br>
-              No me importaria<br>
-              Andar borracho todo el dia<br>
-              Si San Diego gana<br>
-              Seguimos toda la semana<br>
-              Ohohohohohoh<br>
-              Ohohohohohoh<br>
-              Lolololololo<br>
-              Lolololololo</p>
+            <p>YO QUIERO TOMAR<br>
+              Y CON LA BANDA ALENTAR<br>
+              YO QUIERO CERVEZA<br>
+              Y QUE SUDES LA CAMISETA<br>
+              NO ME IMPORTARIA<br>
+              ANDAR BORRACHO TODO EL DIA<br>
+              SI SAN DIEGO GANA<br>
+              SEGUIMOS TODA LA SEMANA<br>
+              OHOHOHOHOHOH<br>
+              OHOHOHOHOHOH<br>
+              LOLOLOLOLOLO<br>
+              LOLOLOLOLOLO</p>
           </article>
           <article class="card chant">
             <h3>Dale Azul y Chrome</h3>
-            <p>dale, azul y chrome<br>
-              dale, azul y chrome<br>
-              ohhhhhhhhhh<br>
+            <p>DALE, AZUL Y CHROME<br>
+              DALE, AZUL Y CHROME<br>
+              OHHHHHHHHHH<br>
               SDFC<br>
-              ohhhhhhhhhh</p>
+              OHHHHHHHHHH</p>
           </article>
           <article class="card chant">
             <h3>We Are the Ones That Love You</h3>
-            <p>We are the ones that love you,<br>
-              We show you every day.<br>
-              La banda esta de fiesta,<br>
-              We came to see you play.<br>
-              Tonight the drums are banging,<br>
-              The flags are in the air,<br>
-              La Raza de San Diego,<br>
-              Together drinking beer!<br>
-              Ale! Ale! Ale! (3x)<br>
-              There's nothing like game day</p>
+            <p>WE ARE THE ONES THAT LOVE YOU,<br>
+              WE SHOW YOU EVERY DAY.<br>
+              LA BANDA ESTA DE FIESTA,<br>
+              WE CAME TO SEE YOU PLAY.<br>
+              TONIGHT THE DRUMS ARE BANGING,<br>
+              THE FLAGS ARE IN THE AIR,<br>
+              LA RAZA DE SAN DIEGO,<br>
+              TOGETHER DRINKING BEER!<br>
+              ALE! ALE! ALE! (3x)<br>
+              THERE'S NOTHING LIKE GAME DAY</p>
           </article>
           <article class="card chant">
             <h3>Pongan Mas Huevos</h3>
-            <p>San Diego<br>
-              ohhhh<br>
-              Pongan mas huevos<br>
-              Ohhhh<br>
-              La banda te viene a alentar<br>
-              La copa tienes que ganar</p>
+            <p>SAN DIEGO<br>
+              OHHHH<br>
+              PONGAN MAS HUEVOS<br>
+              OHHHH<br>
+              LA BANDA TE VIENE A ALENTAR<br>
+              LA COPA TIENES QUE GANAR</p>
           </article>
           <article class="card chant">
             <h3>Yo Me Enamore</h3>
-            <p>Yooo Me Enamoreee<br>
-              De San Diego<br>
-              Me Enamoreee<br>
-              Yooo Me Enamoreee<br>
-              De San Diego<br>
-              Me Enamoreee<br>
-              Toda la Vida</p>
+            <p>YOOO ME ENAMOREEE<br>
+              DE SAN DIEGO<br>
+              ME ENAMOREEE<br>
+              YOOO ME ENAMOREEE<br>
+              DE SAN DIEGO<br>
+              ME ENAMOREEE<br>
+              TODA LA VIDA</p>
           </article>
           <article class="card chant">
             <h3>La Uno</h3>
-            <p>Uno, Dos Tres<br>
-              Y Dale<br>
-              Y Dale<br>
-              Y Dale San Diego</p>
+            <p>UNO, DOS TRES<br>
+              Y DALE<br>
+              Y DALE<br>
+              Y DALE SAN DIEGO</p>
           </article>
           <article class="card chant">
             <h3>Carnaval</h3>
-            <p>Ya me voy para la cancha<br>
-              Voy a ver a San Diego<br>
-              A mi no me importa nada<br>
-              San Diego<br>
-              Yo te quiero<br>
-              Mi corazón<br>
-              Pintado azul y chrome<br>
-              Te quiere ver campeón<br>
-              Contigo festejar<br>
-              Una copa y muchas mas<br>
-              Celebra la ciudad<br>
-              Comienza el carnaval</p>
+            <p>YA ME VOY PARA LA CANCHA<br>
+              VOY A VER A SAN DIEGO<br>
+              A MI NO ME IMPORTA NADA<br>
+              SAN DIEGO<br>
+              YO TE QUIERO<br>
+              MI CORAZÓN<br>
+              PINTADO AZUL Y CHROME<br>
+              TE QUIERE VER CAMPEÓN<br>
+              CONTIGO FESTEJAR<br>
+              UNA COPA Y MUCHAS MAS<br>
+              CELEBRA LA CIUDAD<br>
+              COMIENZA EL CARNAVAL</p>
           </article>
         </div>
       </div>
