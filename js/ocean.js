@@ -3,7 +3,7 @@
   const hero = document.getElementById('hero');
 
   // ---------- Sunrise ----------
-  const HORIZON = 0.56;      // fraction of hero height from the top (matches --horizon)
+  const HORIZON = parseFloat(getComputedStyle(hero).getPropertyValue('--horizon')) / 100;   // fraction of hero height from the top
   const DELAY = 400;          // ms before the sun starts rising
   const RISE = 4200;          // ms for the full rise
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,14 +22,14 @@
 
   // Logo geometry in CSS pixels: returns the sun centre (for the shader) and the translate.
   function sunGeometry(p) {
-    const vh = heroH(), vw = heroW();
-    const size = Math.min(0.44 * innerHeight, 0.72 * vw, 460);
+    const vh = heroH();
+    const size = sun.offsetWidth;   // set by --logo in the CSS
     const horizonY = HORIZON * vh;
     // Start fully below the horizon; finish with the bottom edge well clear of it.
     const finalCentre = horizonY - size * 0.5 - Math.min(0.06 * vh, 48);
     const startCentre = horizonY + size * 0.5;
     const cy = startCentre + (finalCentre - startCentre) * p;
-    return { size, cy, translate: cy - size * 0.5 - horizonY };
+    return { cy, translate: cy - size * 0.5 - horizonY };
   }
 
   function updateSun(p) {
@@ -206,9 +206,7 @@ void main(){
     const g = updateSun(progress);
     if (draw) draw(reduceMotion ? 20 : t / 1000, g, progress);
     if (progress >= 1 && !shown) { shown = true; setTimeout(() => copy.classList.add('show'), reduceMotion ? 0 : 150); }
-    if (!heroVisible) return;
-    if (draw && !reduceMotion) schedule();
-    else if (!shown || progress < 1) schedule();
+    if (heroVisible && (!shown || (draw && !reduceMotion))) schedule();
   }
   addEventListener('resize', () => { if (reduceMotion || !draw) { const g = updateSun(progress); if (draw) draw(20, g, progress); } });
   schedule();
