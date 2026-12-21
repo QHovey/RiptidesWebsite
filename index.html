@@ -29,18 +29,24 @@
         <img src="assets/logos/favicon.png" alt="" width="36" height="36">
         <span>Riptides</span>
       </a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
       <nav aria-label="Main">
         <ul class="menu" id="menu">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#who-we-are">Who we are</a></li>
-          <li><a href="#gallery">Gallery</a></li>
+          <li class="has-sub">
+            <!-- Hover (or tap on touch screens) shows the page's sections -->
+            <a class="menu-top" href="#home" aria-haspopup="true" aria-expanded="false" aria-controls="submenu">Home</a>
+            <ul class="submenu" id="submenu">
+              <li><a href="#who-we-are">Who we are</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="#store">Store</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </li>
           <li><a href="pages/chants.html">Chants</a></li>
-          <li><a href="#store">Store</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a class="ext" href="https://www.thefronterasd.com/" target="_blank" rel="noopener">Frontera</a></li>
+          <li>
+            <a class="ext frontera" href="https://www.thefronterasd.com/" target="_blank" rel="noopener" aria-label="Frontera">
+              <img src="assets/logos/FronteraSec_edited.avif" alt="" width="38" height="28"><span>Frontera</span>
+            </a>
+          </li>
         </ul>
       </nav>
       <div class="socials" id="nav-socials"></div><!-- filled in by js/site.js -->
@@ -112,6 +118,10 @@
           <article class="card">
             <h3>Membership</h3>
             <p>Membership is a yearly $25 fee purchased through <a href="https://group.chant.fan/fronterasd/join" target="_blank" rel="noopener">Frontera on the Chant app</a>. This will grant you access to the full Riptides discord and ability to buy SDFC season tickets.</p>
+            <a class="card-foot partner" href="https://group.chant.fan/fronterasd/join" target="_blank" rel="noopener">
+              <span class="partner-logo"><img src="assets/logos/FronteraSec_edited.avif" alt="" width="280" height="206"></span>
+              <span>Join Frontera on Chant ↗</span>
+            </a>
           </article>
         </div>
       </div>
