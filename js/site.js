@@ -9,6 +9,8 @@ const SITE = {
 };
 
 (() => {
+  const iconBase = new URL('../assets/icons/', document.currentScript.src);
+
   // Set up one social link: an existing <a>, or a new one.
   function socialLink(key, a = document.createElement('a')) {
     a.href = SITE.socials[key].url;
@@ -20,7 +22,7 @@ const SITE = {
   function icon(key, size) {
     const img = new Image(size, size);
     img.alt = '';
-    img.src = `assets/icons/${key}.svg`;
+    img.src = new URL(`${key}.svg`, iconBase);
     return img;
   }
 
@@ -33,6 +35,7 @@ const SITE = {
     navLink.append(icon(key, 20));
     navIcons.append(navLink);
 
+    if (!contactButtons) continue;   // only the home page has the Contact section
     const button = socialLink(key);
     button.className = 'btn';
     button.append(icon(key, 18), label);

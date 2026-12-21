@@ -254,6 +254,12 @@ h2 {
 .gallery img.pos-faces { object-position: center 60%;  /* keep the group, not the arena ceiling */ }
 .gallery a:hover img, .gallery a:focus-visible img { transform: scale(1.04); }
 
+/* Chants page: two columns of lyric cards (one on narrow screens) */
+section.page-first { border-top: 0; padding-top: calc(var(--nav-h) + clamp(40px, 6vw, 72px)); }
+.chants { columns: 2 340px; column-gap: 20px; }
+.chant { display: block; break-inside: avoid; margin: 0 0 20px; }
+.chant p { color: var(--ink); line-height: 1.7; }
+
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 12px 22px; border-radius: 999px;
