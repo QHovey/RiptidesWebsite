@@ -14,6 +14,7 @@ A home page and a chants page, with a fixed top menu: Home (hover or tap to see 
 - `css/styles.css`: all styles. Colours, fonts and shared sizes are variables in `:root` at the top.
 - `js/site.js`: the social links, defined once and added to the menu, Store and Contact on every page.
 - `js/nav.js`: top menu (Home dropdown, solid background on scroll, highlights the section in view).
+- `js/gallery.js`: the arrows on the gallery carousel. The photos themselves are listed in `index.html`: a new photo in `assets/gallery_media/` needs a matching entry there.
 - `js/chants.js`: on the chants page, opens a chant full screen when it's clicked or tapped.
 - `js/ocean.js`: the ocean and sunrise animation in the hero.
 - `assets/logos/`: Riptides logo, favicons and partner logos. `assets/icons/`: social logos (from Simple Icons). `assets/gallery_media/`: gallery photos.
